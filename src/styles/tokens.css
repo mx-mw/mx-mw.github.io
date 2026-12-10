@@ -1,0 +1,65 @@
+/*
+  Design tokens. Change the look of the whole site from here.
+  Colours, type, spacing and widths are all defined once and used everywhere.
+*/
+:root {
+  /* Type. Archivo has a width axis: headings use a narrow cut, body the normal one. */
+  --font: 'Archivo', system-ui, sans-serif;
+  --width-narrow: 78%;
+  --width-normal: 100%;
+
+  --size-xs: 0.8125rem;   /* 13px meta and labels */
+  --size-sm: 0.9375rem;   /* 15px secondary text */
+  --size-md: 1.0625rem;   /* 17px body */
+  --size-lg: 1.375rem;    /* 22px project titles */
+  --size-xl: 2rem;        /* 32px page titles */
+  --size-display: clamp(2.75rem, 7vw, 5rem); /* your name */
+
+  --weight-body: 400;
+  --weight-strong: 600;
+  --weight-heading: 650;
+
+  --leading-body: 1.55;
+  --leading-tight: 1.1;
+
+  /* Colour. Ink on white, with race-mark orange reserved for links and live work. */
+  --ground: #ffffff;
+  --ink: #15181b;
+  --muted: #5a6067;
+  --rule: #d8dbde;
+  --rule-strong: #15181b;
+  --accent: #c2410c;
+  --figure-ground: #f4f5f6;
+
+  /* Space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 7rem;
+
+  /* Layout */
+  --page-max: 76rem;
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --label-col: 13rem;
+  --measure: 40rem;
+  --radius: 2px;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #121416;
+    --ink: #e6e8ea;
+    --muted: #9aa1a8;
+    --rule: #2c3135;
+    --rule-strong: #e6e8ea;
+    --accent: #ff8a4c;
+    --figure-ground: #1b1e21;
+  }
+}

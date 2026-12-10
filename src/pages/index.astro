@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import ContactLinks from '../components/ContactLinks.astro';
+import ProjectList from '../components/ProjectList.astro';
+import Resume from '../components/Resume.astro';
+import { getProjects, getSite } from '../lib/content';
+
+const site = await getSite();
+const projects = await getProjects();
+const paragraphs = site.intro.trim().split(/\n\s*\n/);
+
+const order = ['projects', 'experience', 'education', 'skills'] as const;
+const sections = order
+  .map((key) => ({ key, ...(site.sections[key] ?? { heading: key, show: true }) }))
+  .filter((s) => s.show);
+---
+<Base>
+  <Nav home />
+  <header class="page intro">
+    <h1>{site.name}</h1>
+    <div class="lede">
+      <div class="prose">
+        {paragraphs.map((p) => <p>{p}</p>)}
+      </div>
+      {site.facts.length > 0 && (
+        <dl class="facts">
+          {site.facts.map((f) => (
+            <div>
+              <dt class="meta">{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </div>
+    <ContactLinks />
+  </header>
+
+  <main class="page">
+    {sections.map((s) => (
+      <section class="sheet" id={s.key} aria-labelledby={`${s.key}-h`}>
+        <h2 class="sheet-label" id={`${s.key}-h`}>{s.heading}</h2>
+        <div>
+          {s.key === 'projects' ? <ProjectList projects={projects} /> : <Resume part={s.key} />}
+        </div>
+      </section>
+    ))}
+  </main>
+</Base>
+
+<style>
+  .intro { padding-top: var(--space-7); padding-bottom: var(--space-8); }
+  h1 {
+    font-size: var(--size-display);
+    font-stretch: 72%;
+    font-weight: 680;
+    line-height: 0.95;
+    letter-spacing: -0.005em;
+  }
+  .lede {
+    display: grid;
+    gap: var(--space-6);
+    margin-top: var(--space-6);
+    margin-bottom: var(--space-6);
+  }
+  .prose { font-size: 1.1875rem; line-height: 1.5; max-width: 38rem; }
+  .facts { margin: 0; display: grid; gap: var(--space-3); align-content: start; }
+  .facts dd { margin: 0; font-size: var(--size-sm); }
+  @media (min-width: 56rem) {
+    .lede { grid-template-columns: minmax(0, 38rem) minmax(0, 20rem); justify-content: space-between; }
+    .facts { padding-top: 0.35rem; }
+  }
+</style>

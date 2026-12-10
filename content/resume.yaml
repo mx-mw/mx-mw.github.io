@@ -1,0 +1,67 @@
+# Experience, education and skills. Entries appear in the order written here.
+# "end" can be a year or "now". "points" are optional bullet points.
+
+experience:
+  - role: Structures and Integration
+    org: Sydney Interplanetary Rover Initiative (SIRI)
+    start: 2026
+    end: now
+    points:
+      - Redesigning the rover's suspension mount for the Australian and University Rover Challenges, prioritising strength, manufacturability and simplicity.
+      - Relocating the drive motor controller above the steering motor to improve thermals and seal the drive compartment against dust.
+    project: siri
+
+  - role: Sailing Coach and Head Instructor
+    org: Northbridge Sailing Club and private clients
+    start: 2024
+    end: now
+    points:
+      - Lead teams of instructors across multiple fleets, running scheduling, on-water safety and logistics.
+      - Drive coach and safety boats, towing and recovering capsized boats while coaching sailors of every age and ability.
+
+  - role: Private Tutor
+    org: Self-employed
+    start: 2025
+    end: now
+    points:
+      - Break down unfamiliar technical material for students at their own level.
+
+  - role: Volunteer Sailing Instructor
+    org: Northbridge Sailing Club
+    start: 2020
+    end: 2025
+    points:
+      - Progressed from trainee assistant to full instructor, with safety supervision and first-aid response.
+
+  - role: Work experience placements
+    org: Aurecon and Atlassian
+    start: 2024
+    end: 2024
+
+education:
+  - degree: B.E. (Mechanical) / B.Sc. (Mathematics)
+    school: University of Sydney
+    start: 2026
+    end: 2030
+    points:
+      - Dalyell Scholars Program.
+      - Member of the Sydney University Engineering Undergraduate Society.
+
+  - degree: Higher School Certificate
+    school: Shore School
+    end: 2024
+    points:
+      - ATAR 98.3. Top band in Mathematics Extension 2, English and Science Extension.
+      - 2nd place, Physics, STANSW Young Scientist Awards 2025, for the Science Extension major work.
+
+skills:
+  - group: CAD and design
+    items: [Onshape, SolidWorks, Fusion 360, Design for manufacture and assembly, Materials selection]
+  - group: Analysis
+    items: [Finite element analysis, XFoil panel methods, Numerical optimisation, 6-DOF rigid-body dynamics]
+  - group: Programming
+    items: [Rust, C/C++, Python (NumPy, SciPy, PyTorch), TypeScript]
+  - group: Hands-on
+    items: [Prototyping and assembly, Machining, Electronics integration and fault-finding, Woodworking]
+  - group: Other
+    items: [First aid, NSW boat licence, Safety boat operator, English (native), Japanese (conversational)]

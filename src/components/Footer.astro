@@ -1,0 +1,25 @@
+---
+import { getSite } from '../lib/content';
+import ContactLinks from './ContactLinks.astro';
+
+const site = await getSite();
+---
+<footer class="page" id="contact">
+  <div class="sheet">
+    <h2 class="sheet-label">Contact</h2>
+    <div class="body">
+      <ContactLinks />
+      {site.links.length > 0 && (
+        <ul class="extra">
+          {site.links.map((l) => <li><a href={l.url}>{l.label}</a></li>)}
+        </ul>
+      )}
+    </div>
+  </div>
+</footer>
+
+<style>
+  .sheet { padding-bottom: var(--space-7); }
+  .body { display: grid; gap: var(--space-3); }
+  .extra { list-style: none; font-size: var(--size-sm); }
+</style>

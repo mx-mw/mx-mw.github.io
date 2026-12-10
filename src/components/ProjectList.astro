@@ -1,0 +1,104 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Figure from './Figure.astro';
+import { isLive } from '../lib/status';
+
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+}
+
+const { projects } = Astro.props;
+const numbered = projects.map((p, i) => ({ p, n: String(i + 1).padStart(2, '0') }));
+const featured = numbered.filter(({ p }) => p.data.featured);
+const rest = numbered.filter(({ p }) => !p.data.featured);
+---
+<ol class="featured">
+  {featured.map(({ p, n }) => (
+    <li class="feature">
+      <div class="text">
+        <span class="n meta" aria-hidden="true">{n}</span>
+        <h3><a href={`/projects/${p.id}/`}>{p.data.title}</a></h3>
+        <p class="summary">{p.data.summary}</p>
+        <p class="meta">
+          {p.data.year && <span>{p.data.year}</span>}
+          {p.data.status && <span class:list={{ live: isLive(p.data.status) }}>{p.data.status}</span>}
+        </p>
+        {p.data.stack.length > 0 && <p class="meta">{p.data.stack.join(', ')}</p>}
+      </div>
+      {p.data.cover && (
+        <a class="image" href={`/projects/${p.id}/`} tabindex="-1" aria-hidden="true">
+          <Figure src={p.data.cover} alt="" sizes="(min-width: 56rem) 34rem, 100vw" />
+        </a>
+      )}
+    </li>
+  ))}
+</ol>
+
+{rest.length > 0 && (
+  <ol class="rest">
+    {rest.map(({ p, n }) => (
+      <li class="row">
+        <span class="n meta" aria-hidden="true">{n}</span>
+        <div>
+          <h3><a href={`/projects/${p.id}/`}>{p.data.title}</a></h3>
+          <p class="summary">{p.data.summary}</p>
+        </div>
+        <p class="meta when">
+          {p.data.year && <span>{p.data.year}</span>}
+          {p.data.status && <span class:list={{ live: isLive(p.data.status) }}>{p.data.status}</span>}
+        </p>
+      </li>
+    ))}
+  </ol>
+)}
+
+<style>
+  ol { list-style: none; margin: 0; padding: 0; }
+
+  h3 {
+    font-size: var(--size-lg);
+  }
+  h3 a { text-decoration-color: transparent; }
+  h3 a:hover { text-decoration-color: var(--accent); }
+
+  .summary { margin-top: var(--space-2); max-width: 34rem; }
+  .meta span + span::before { content: ' / '; color: var(--rule); }
+  .n { display: block; margin-bottom: var(--space-2); }
+
+  .feature {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-6) 0;
+    border-top: 1px solid var(--rule);
+  }
+  .feature:first-child { border-top: 0; padding-top: 0; }
+  .feature .text > .meta { margin-top: var(--space-3); }
+  .feature .text > .meta + .meta { margin-top: var(--space-1); }
+  .image { display: block; }
+
+  @media (min-width: 56rem) {
+    .feature {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: var(--space-6);
+      align-items: start;
+    }
+  }
+
+  .rest { border-top: 1px solid var(--rule); }
+  .row {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: var(--space-1) var(--space-3);
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .row .n { margin: 0.3em 0 0; }
+  .row h3 { font-size: var(--size-md); font-stretch: var(--width-normal); font-weight: var(--weight-strong); }
+  .row .summary { margin-top: var(--space-1); font-size: var(--size-sm); color: var(--muted); }
+  .row .when { grid-column: 2; }
+
+  @media (min-width: 56rem) {
+    .row { grid-template-columns: 2.5rem minmax(0, 1fr) 11rem; }
+    .row .when { grid-column: 3; text-align: right; padding-top: 0.2em; }
+  }
+</style>

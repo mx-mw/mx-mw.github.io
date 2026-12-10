@@ -1,0 +1,103 @@
+@import './tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--size-md);
+  font-weight: var(--weight-body);
+  line-height: var(--leading-body);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-weight: var(--weight-heading);
+  font-stretch: var(--width-narrow);
+  line-height: var(--leading-tight);
+  text-wrap: balance;
+}
+
+p, li { text-wrap: pretty; }
+p { margin: 0; }
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--rule);
+  transition: text-decoration-color 120ms var(--ease), color 120ms var(--ease);
+}
+a:hover { text-decoration-color: var(--accent); }
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: var(--radius);
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+ul { margin: 0; padding: 0; }
+
+.page {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* The two-column sheet: a label column and a content column, ruled between sections. */
+.sheet {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4) var(--space-6);
+  padding: var(--space-6) 0 var(--space-8);
+  border-top: 1px solid var(--rule-strong);
+}
+@media (min-width: 56rem) {
+  .sheet { grid-template-columns: var(--label-col) minmax(0, 1fr); }
+}
+
+.sheet-label {
+  font-size: var(--size-md);
+  font-weight: var(--weight-heading);
+  font-stretch: var(--width-narrow);
+  letter-spacing: 0.01em;
+}
+
+.meta {
+  font-size: var(--size-xs);
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.live { color: var(--accent); }
+
+.prose { max-width: var(--measure); }
+.prose > * + * { margin-top: var(--space-4); }
+.prose h2 {
+  font-size: var(--size-lg);
+  margin-top: var(--space-7);
+}
+.prose h2 + * { margin-top: var(--space-3); }
+.prose ul { padding-left: 1.2em; }
+.prose li + li { margin-top: var(--space-2); }
+.prose img { margin: var(--space-5) 0; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
